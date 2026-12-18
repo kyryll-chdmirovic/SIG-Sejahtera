@@ -1,0 +1,220 @@
+
+<div class="dashboard-page">
+
+  <!-- HEADER -->
+  <header class="page-header">
+    <div>
+      <h1>Dasbor Wilayah</h1>
+      <p>Monitoring penjualan dan distribusi spasial</p>
+    </div>
+    <span class="system-label">SIG-Sejahtera</span>
+  </header>
+
+  <!-- FILTER -->
+  <section class="filter-bar">
+    <label>Periode
+      <select>
+        <option>Periode 2022–2025</option>
+      </select>
+    </label>
+
+    <label>Wilayah
+      <select>
+        <option>Semua Wilayah</option>
+      </select>
+    </label>
+
+    <label>Kanal
+      <select>
+        <option>Semua Kanal</option>
+      </select>
+    </label>
+
+    <label>Status
+      <select>
+        <option>Semua Status</option>
+      </select>
+    </label>
+
+    <button type="button">Terapkan</button>
+
+    <button
+      type="button"
+      class="export-button"
+      (click)="eksporGeoJson()">
+      Ekspor GeoJSON
+    </button>
+  </section>
+
+  <!-- LIMA KPI -->
+  <section class="kpi-grid">
+
+    <article class="kpi-card">
+      <span>Total Omzet</span>
+      <h2>—</h2>
+      <small>Nilai penjualan</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Total Kiriman</span>
+      <h2>—</h2>
+      <small>Jumlah pengiriman</small>
+    </article>
+
+    <article class="kpi-card">
+      <span>Pelanggan Aktif</span>
+      <h2>—</h2>
+      <small>Pelanggan terdata</small>
+    </article>
+
+    <article class="kpi-card warning">
+      <span>Di Luar Jangkauan</span>
+      <h2>—</h2>
+      <small>Kiriman tidak terlayani</small>
+    </article>
+
+    <article class="kpi-card danger">
+      <span>Anomali Lokasi</span>
+      <h2>—</h2>
+      <small>Lokasi bermasalah</small>
+    </article>
+
+  </section>
+
+  <!-- AREA TENGAH -->
+  <section class="middle-grid">
+
+    <!-- PETA -->
+    <article class="panel map-panel">
+      <div class="panel-header">
+        <h3>Peta Koroplet Omzet per Wilayah</h3>
+        <span>8 wilayah</span>
+      </div>
+
+      <div class="map-placeholder">
+        <div class="map-message">
+          <h3>PETA WILAYAH</h3>
+          <p>Peta spasial akan ditampilkan di area ini.</p>
+          <small>Menunggu data GeoJSON dari backend</small>
+        </div>
+      </div>
+
+      <div class="map-layers">
+        <strong>Lapisan Peta</strong>
+        <label><input type="checkbox" checked> Batas Wilayah</label>
+        <label><input type="checkbox" checked> Gudang</label>
+        <label><input type="checkbox"> Zona Layanan</label>
+        <label><input type="checkbox"> Titik Kiriman</label>
+        <label><input type="checkbox"> Parsel</label>
+      </div>
+    </article>
+
+    <!-- KOLOM KANAN -->
+    <div class="right-column">
+
+      <article class="panel ranking-panel">
+        <div class="panel-header">
+          <h3>Peringkat Wilayah</h3>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Wilayah</th>
+              <th>Omzet</th>
+              <th>Kiriman</th>
+              <th>Kategori</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5">Menunggu data dari backend</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="panel radius-panel">
+        <div class="panel-header">
+          <h3>Zona Layanan Gudang</h3>
+        </div>
+
+        <div class="radius-value">
+          Radius: <strong>{{ radius }} km</strong>
+        </div>
+
+        <input
+          type="range"
+          min="5"
+          max="30"
+          step="1"
+          [value]="radius"
+          (input)="ubahRadius($any($event.target).value)"
+        >
+
+        <div class="range-label">
+          <span>5 km</span>
+          <span>30 km</span>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Gudang</th>
+              <th>Kiriman</th>
+              <th>Omzet</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="3">Menunggu data dari backend</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- AREA BAWAH -->
+  <section class="bottom-grid">
+
+    <article class="panel chart-panel">
+      <div class="panel-header">
+        <h3>Tren Omzet Bulanan</h3>
+      </div>
+
+      <div class="chart-placeholder">
+        <p>Grafik omzet bulanan akan ditampilkan di sini.</p>
+        <small>Sumber: mv_penjualan_bulanan</small>
+      </div>
+    </article>
+
+    <article class="panel nearest-panel">
+      <div class="panel-header">
+        <h3>Pencarian Terdekat (KNN)</h3>
+      </div>
+
+      <p>Klik titik pada peta untuk mencari 5 kiriman terdekat.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>ID Kiriman</th>
+            <th>Jarak (km)</th>
+            <th>Nilai (Rp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="4">Belum ada titik yang dipilih</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+  </section>
+
+</div>

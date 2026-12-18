@@ -1,0 +1,93 @@
+<div class="app-frame">
+
+  <!-- HEADER APLIKASI -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <strong>SIG-Sejahtera</strong>
+      <span class="topbar-subtitle">
+        Dasbor Spasial Toko Sejahtera Lumajang
+      </span>
+    </div>
+
+    <div class="topbar-right">
+      <span class="database-status">PostGIS 3.4 aktif</span>
+      <span class="user-info">Gunawan B. · Manajer Distribusi⌄</span>
+    </div>
+  </header>
+
+  <!-- SIDEBAR DAN KONTEN -->
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <nav class="menu">
+
+        <div class="menu-group">
+          <span class="menu-heading">ANALISIS</span>
+
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact:true}">
+            <span class="nav-icon">▦</span>
+            <span>Dasbor Wilayah</span>
+          </a>
+
+          <a class="menu-muted">
+            <span class="nav-icon">◎</span>
+            <span>Zona Layanan Gudang</span>
+          </a>
+
+          <a routerLink="/pemetaan-parsel" routerLinkActive="active">
+            <span class="nav-icon">⌖</span>
+            <span>Pemetaan Parsel</span>
+          </a>
+
+          <a class="menu-muted">
+            <span class="nav-icon">▥</span>
+            <span>Tren &amp; Peringkat</span>
+          </a>
+        </div>
+
+        <div class="menu-group">
+          <span class="menu-heading">DATA</span>
+
+          <a class="menu-muted">
+            <span class="nav-icon">▤</span>
+            <span>Mutu Data Spasial</span>
+          </a>
+
+          <a class="menu-muted">
+            <span class="nav-icon">◷</span>
+            <span>Jejak Audit</span>
+          </a>
+        </div>
+
+        <div class="menu-group">
+          <span class="menu-heading">SISTEM</span>
+
+          <a class="menu-muted">
+            <span class="nav-icon">◌</span>
+            <span>Kinerja Kurir</span>
+          </a>
+
+          <a class="menu-muted">
+            <span class="nav-icon">♙</span>
+            <span>Pengguna &amp; Hak Akses</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>PROYEK AKHIR</span>
+        <small>SIG-Sejahtera 2026/2027</small>
+      </div>
+    </aside>
+
+    <!-- DASHBOARD ATAU HALAMAN LAIN MUNCUL DI SINI -->
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+</div>
