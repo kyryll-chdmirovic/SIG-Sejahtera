@@ -1,0 +1,143 @@
+<div class="trend-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Tren & Peringkat</h1>
+      <p>Pantau perkembangan transaksi dan peringkat wilayah distribusi.</p>
+    </div>
+
+    <select class="year-select" [value]="tahun" (change)="ubahTahun($event)">
+      <option value="2026">Tahun 2026</option>
+      <option value="2025">Tahun 2025</option>
+      <option value="2024">Tahun 2024</option>
+    </select>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon red">▤</div>
+      <div class="kpi-info">
+        <span>Total Transaksi</span>
+        <h2>12.840</h2>
+        <small>Transaksi tercatat</small>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon green">↗</div>
+      <div class="kpi-info">
+        <span>Pertumbuhan</span>
+        <h2>+12,8%</h2>
+        <small class="positive">Meningkat dari periode sebelumnya</small>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon orange">⌖</div>
+      <div class="kpi-info">
+        <span>Wilayah Tertinggi</span>
+        <h2>Lumajang</h2>
+        <small>3.420 transaksi</small>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon purple">▥</div>
+      <div class="kpi-info">
+        <span>Wilayah Terpantau</span>
+        <h2>5</h2>
+        <small>Wilayah kecamatan</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRAFIK -->
+  <section class="content-card chart-card">
+    <div class="section-header">
+      <div>
+        <h3>Tren Transaksi Bulanan</h3>
+        <p>Perkembangan jumlah transaksi setiap bulan.</p>
+      </div>
+      <span class="chart-label">Tahun {{ tahun }}</span>
+    </div>
+
+    <div class="chart-area">
+      <div class="y-axis">
+        <span>100</span>
+        <span>75</span>
+        <span>50</span>
+        <span>25</span>
+        <span>0</span>
+      </div>
+
+      <div class="chart-content">
+        <div class="chart-grid">
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+        </div>
+
+        <div class="bar-list">
+          <div class="bar-item" *ngFor="let item of dataBulanan">
+            <div class="bar-value">{{ item.nilai }}</div>
+            <div class="bar" [style.height.%]="item.nilai"></div>
+            <span>{{ item.bulan }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-footer">
+      <span class="legend-dot"></span>
+      <span>Jumlah transaksi (indeks)</span>
+    </div>
+  </section>
+
+  <!-- PERINGKAT -->
+  <section class="content-card ranking-card">
+    <div class="section-header">
+      <div>
+        <h3>Peringkat Wilayah</h3>
+        <p>Daftar wilayah berdasarkan jumlah transaksi tertinggi.</p>
+      </div>
+      <span class="ranking-total">5 Wilayah</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Peringkat</th>
+            <th>Nama Wilayah</th>
+            <th>Jumlah Transaksi</th>
+            <th>Kontribusi Relatif</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of peringkatWilayah">
+            <td>
+              <span class="rank-number" [class.top-rank]="item.no <= 3">
+                {{ item.no }}
+              </span>
+            </td>
+            <td class="region-name">{{ item.wilayah }}</td>
+            <td class="transaction">{{ item.transaksi | number:'1.0-0' }}</td>
+            <td>
+              <div class="progress-wrapper">
+                <div class="progress-track">
+                  <div class="progress-fill" [style.width.%]="item.persentase"></div>
+                </div>
+                <span>{{ item.persentase }}%</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

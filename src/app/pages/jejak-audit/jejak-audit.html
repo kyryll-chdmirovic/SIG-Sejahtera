@@ -1,0 +1,141 @@
+
+<div class="audit-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Jejak Audit</h1>
+      <p>Riwayat aktivitas dan perubahan data pada sistem SIG-Sejahtera.</p>
+    </div>
+    <span class="update-label">● Sistem Tercatat</span>
+  </div>
+
+  <div class="audit-summary">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">▤</div>
+      <div>
+        <p>Total Aktivitas</p>
+        <h2>{{ totalAktivitas }}</h2>
+        <small>Seluruh aktivitas tercatat</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">◷</div>
+      <div>
+        <p>Aktivitas Hari Ini</p>
+        <h2>{{ aktivitasHariIni }}</h2>
+        <small>Aktivitas pada hari ini</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">✎</div>
+      <div>
+        <p>Data Diubah</p>
+        <h2>{{ dataDiubah }}</h2>
+        <small>Total perubahan data</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">×</div>
+      <div>
+        <p>Data Dihapus</p>
+        <h2>{{ dataDihapus }}</h2>
+        <small>Total penghapusan data</small>
+      </div>
+    </div>
+
+  </div>
+
+  <section class="audit-card">
+
+    <div class="section-heading">
+      <div>
+        <h3>Riwayat Perubahan Data</h3>
+        <p>Daftar aktivitas pengguna yang tercatat dalam sistem.</p>
+      </div>
+
+      <div class="filter-control">
+        <label for="filterTindakan">Filter Tindakan</label>
+        <select id="filterTindakan"
+          [value]="filterTindakan"
+          (change)="ubahFilter($event)">
+          <option value="Semua">Semua Aktivitas</option>
+          <option value="INSERT">Tambah Data</option>
+          <option value="UPDATE">Ubah Data</option>
+          <option value="DELETE">Hapus Data</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>WAKTU</th>
+            <th>PENGGUNA</th>
+            <th>PERAN</th>
+            <th>TINDAKAN</th>
+            <th>TABEL</th>
+            <th>ID DATA</th>
+            <th>KOLOM BERUBAH</th>
+            <th>SEBELUM</th>
+            <th>SESUDAH</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of auditTersaring">
+            <td class="time-cell">{{ item.waktu }}</td>
+            <td class="user-cell">{{ item.pengguna }}</td>
+            <td>{{ item.peran }}</td>
+
+            <td>
+              <span class="action-badge"
+                [class.action-insert]="item.tindakan === 'INSERT'"
+                [class.action-update]="item.tindakan === 'UPDATE'"
+                [class.action-delete]="item.tindakan === 'DELETE'">
+                {{ item.tindakan }}
+              </span>
+            </td>
+
+            <td class="table-name">{{ item.tabel }}</td>
+            <td>{{ item.idData }}</td>
+            <td class="changed-column">{{ item.kolom }}</td>
+            <td>{{ item.sebelum }}</td>
+            <td>{{ item.sesudah }}</td>
+
+            <td>
+              <span class="success-status">{{ item.status }}</span>
+            </td>
+          </tr>
+
+          <tr *ngIf="auditTersaring.length === 0">
+            <td colspan="10" class="empty-state">
+              Tidak ada aktivitas untuk kategori ini.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      Menampilkan {{ auditTersaring.length }} aktivitas dari data simulasi.
+    </div>
+
+  </section>
+
+  <div class="audit-note">
+    <span class="note-icon">i</span>
+    <p>
+      Jejak audit digunakan untuk mencatat aktivitas INSERT, UPDATE,
+      dan DELETE, termasuk identitas pengguna, waktu perubahan,
+      serta kolom sebelum dan sesudah perubahan. Data pada halaman
+      ini merupakan simulasi frontend.
+    </p>
+  </div>
+
+</div>

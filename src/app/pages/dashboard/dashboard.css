@@ -95,6 +95,10 @@
   cursor: pointer;
 }
 
+.filter-bar button:hover {
+  background: #193f5c;
+}
+
 .filter-bar .export-button {
   background: #eaf1f6;
   color: #245779;
@@ -130,7 +134,7 @@
   margin: 9px 0 5px;
   color: #244e72;
   font-size: 24px;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .kpi-card small {
@@ -187,70 +191,298 @@
 .map-panel {
   display: flex;
   flex-direction: column;
-  min-height: 390px;
+  min-height: 430px;
 }
 
 .map-placeholder {
-  display: flex;
+  position: relative;
+  display: block;
   flex: 1;
-  min-height: 280px;
+  min-height: 330px;
+  overflow: hidden;
+  padding: 15px;
+  border: 1px solid #d7e3ec;
+  border-radius: 7px;
+  background: #edf4f8;
+}
+
+/* ILUSTRASI PETA */
+.illustration-map {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(35deg, transparent 47%, #d4e4d9 48%, #d4e4d9 50%, transparent 51%),
+    linear-gradient(145deg, transparent 47%, #d4e4d9 48%, #d4e4d9 50%, transparent 51%),
+    #eaf2e9;
+}
+
+.map-region {
+  position: absolute;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px dashed #c6d5e1;
-  border-radius: 7px;
-  background-color: #f2f6f9;
-  background-image:
-    linear-gradient(rgba(80, 120, 150, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80, 120, 150, 0.045) 1px, transparent 1px);
-  background-size: 25px 25px;
-}
-
-.map-message {
-  text-align: center;
-  padding: 15px;
-}
-
-.map-message h3 {
-  margin: 0 0 9px;
-  color: #54738c;
-  font-size: 16px;
-  letter-spacing: 1px;
-}
-
-.map-message p {
-  margin: 0 0 7px;
-  color: #657b8e;
-  font-size: 12px;
-}
-
-.map-message small {
-  color: #91a0ad;
+  padding: 5px;
+  border: 2px solid #fff;
+  border-radius: 12px;
+  color: #244e72;
   font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-.map-layers {
+.map-region:hover {
+  z-index: 5;
+  filter: brightness(0.93);
+  transform: scale(1.04);
+}
+
+.map-region.selected {
+  z-index: 6;
+  outline: 3px solid #244e72;
+}
+
+.region-lumajang {
+  top: 12%;
+  left: 36%;
+  width: 25%;
+  height: 24%;
+  background: #75a9ca;
+}
+
+.region-senduro {
+  top: 5%;
+  left: 64%;
+  width: 25%;
+  height: 22%;
+  background: #a9c8dc;
+}
+
+.region-sukodono {
+  top: 39%;
+  left: 12%;
+  width: 24%;
+  height: 22%;
+  background: #75a9ca;
+}
+
+.region-tekung {
+  top: 40%;
+  left: 39%;
+  width: 25%;
+  height: 22%;
+  background: #a9c8dc;
+}
+
+.region-yosowilangun {
+  top: 36%;
+  left: 68%;
+  width: 28%;
+  height: 24%;
+  background: #c5dce9;
+}
+
+.region-tempeh {
+  top: 67%;
+  left: 16%;
+  width: 25%;
+  height: 22%;
+  background: #a9c8dc;
+}
+
+.region-kunir {
+  top: 69%;
+  left: 45%;
+  width: 22%;
+  height: 21%;
+  background: #c5dce9;
+}
+
+.region-pasirian {
+  top: 68%;
+  left: 72%;
+  width: 23%;
+  height: 22%;
+  background: #d8e7ef;
+}
+
+/* PIN GUDANG */
+.map-pin {
+  position: absolute;
+  z-index: 8;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #244e72;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.pin-one {
+  top: 24%;
+  left: 48%;
+}
+
+.pin-two {
+  top: 48%;
+  left: 25%;
+}
+
+.pin-three {
+  top: 76%;
+  left: 56%;
+}
+
+/* TITIK KIRIMAN */
+.delivery-dot {
+  position: absolute;
+  z-index: 7;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e59b36;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.delivery-dot:not(.dot-two):not(.dot-three):not(.dot-four) {
+  top: 18%;
+  left: 29%;
+}
+
+.dot-two {
+  top: 30%;
+  left: 73%;
+}
+
+.dot-three {
+  top: 55%;
+  left: 57%;
+}
+
+.dot-four {
+  top: 78%;
+  left: 82%;
+}
+
+/* ZONA LAYANAN */
+.map-zone {
+  position: absolute;
+  top: 25%;
+  left: 38%;
+  width: 38%;
+  height: 42%;
+  border: 2px dashed #347da5;
+  border-radius: 50%;
+  background: rgba(52, 125, 165, 0.10);
+  pointer-events: none;
+}
+
+/* PARSEL */
+.parcel-mark {
+  position: absolute;
+  top: 70%;
+  left: 27%;
+  width: 30px;
+  height: 20px;
+  border: 2px solid #b18a4c;
+  background: rgba(235, 195, 120, 0.45);
+  transform: rotate(-15deg);
+}
+
+/* LEGENDA */
+.map-legend {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px 14px;
   align-items: center;
-  gap: 10px 15px;
-  margin-top: 13px;
+  margin-top: 12px;
   color: #607386;
   font-size: 10px;
 }
 
-.map-layers strong {
+.map-legend strong {
   color: #3b5870;
+}
+
+.map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.map-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-high {
+  background: #75a9ca;
+}
+
+.legend-medium {
+  background: #a9c8dc;
+}
+
+.legend-low {
+  background: #d8e7ef;
+}
+
+/* LAPISAN PETA */
+.map-layers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 11px;
+  background: #f4f7fa;
+  border: 1px solid #dce5ed;
+  border-radius: 7px;
+}
+
+.map-layers strong {
+  width: 100%;
+  margin-bottom: 2px;
+  color: #244e72;
   font-size: 11px;
 }
 
 .map-layers label {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  padding: 7px 10px;
+  background: #fff;
+  border: 1px solid #dce5ed;
+  border-radius: 5px;
+  color: #607386;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.map-layers label:hover {
+  border-color: #7fa8c3;
+  background: #edf4f8;
 }
 
 .map-layers input {
-  accent-color: #347da5;
+  margin: 0;
+  accent-color: #244e72;
+  cursor: pointer;
 }
 
 /* KOLOM KANAN */
@@ -376,7 +608,7 @@
   }
 
   .map-panel {
-    min-height: 350px;
+    min-height: 400px;
   }
 }
 
@@ -396,5 +628,21 @@
 
   .page-header h1 {
     font-size: 20px;
+  }
+
+  .map-placeholder {
+    padding: 8px;
+  }
+
+  .illustration-map {
+    height: 260px;
+  }
+
+  .map-region {
+    font-size: 8px;
+  }
+
+  .map-layers label {
+    flex: 1 1 40%;
   }
 }

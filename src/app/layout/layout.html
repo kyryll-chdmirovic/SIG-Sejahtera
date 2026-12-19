@@ -1,6 +1,6 @@
+
 <div class="app-frame">
 
-  <!-- HEADER APLIKASI -->
   <header class="topbar">
     <div class="topbar-left">
       <strong>SIG-Sejahtera</strong>
@@ -15,7 +15,6 @@
     </div>
   </header>
 
-  <!-- SIDEBAR DAN KONTEN -->
   <div class="app-layout">
 
     <aside class="sidebar">
@@ -24,25 +23,27 @@
         <div class="menu-group">
           <span class="menu-heading">ANALISIS</span>
 
-          <a
-            routerLink="/"
-            routerLinkActive="active"
-            [routerLinkActiveOptions]="{exact:true}">
+          <a routerLink="/"
+             routerLinkActive="active"
+             [routerLinkActiveOptions]="{exact:true}">
             <span class="nav-icon">▦</span>
             <span>Dasbor Wilayah</span>
           </a>
 
-          <a class="menu-muted">
+          <a routerLink="/zona-layanan-gudang"
+             routerLinkActive="active">
             <span class="nav-icon">◎</span>
             <span>Zona Layanan Gudang</span>
           </a>
 
-          <a routerLink="/pemetaan-parsel" routerLinkActive="active">
+          <a routerLink="/pemetaan-parsel"
+             routerLinkActive="active">
             <span class="nav-icon">⌖</span>
             <span>Pemetaan Parsel</span>
           </a>
 
-          <a class="menu-muted">
+          <a routerLink="/tren-peringkat"
+             routerLinkActive="active">
             <span class="nav-icon">▥</span>
             <span>Tren &amp; Peringkat</span>
           </a>
@@ -51,12 +52,14 @@
         <div class="menu-group">
           <span class="menu-heading">DATA</span>
 
-          <a class="menu-muted">
+          <a routerLink="/mutu-data-spasial"
+             routerLinkActive="active">
             <span class="nav-icon">▤</span>
             <span>Mutu Data Spasial</span>
           </a>
 
-          <a class="menu-muted">
+          <a routerLink="/jejak-audit"
+             routerLinkActive="active">
             <span class="nav-icon">◷</span>
             <span>Jejak Audit</span>
           </a>
@@ -65,12 +68,14 @@
         <div class="menu-group">
           <span class="menu-heading">SISTEM</span>
 
-          <a class="menu-muted">
+          <a routerLink="/kinerja-kurir"
+             routerLinkActive="active">
             <span class="nav-icon">◌</span>
             <span>Kinerja Kurir</span>
           </a>
 
-          <a class="menu-muted">
+          <a routerLink="/pengguna-hak-akses"
+             routerLinkActive="active">
             <span class="nav-icon">♙</span>
             <span>Pengguna &amp; Hak Akses</span>
           </a>
@@ -84,7 +89,6 @@
       </div>
     </aside>
 
-    <!-- DASHBOARD ATAU HALAMAN LAIN MUNCUL DI SINI -->
     <main class="main-content">
       <router-outlet></router-outlet>
     </main>

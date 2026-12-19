@@ -1,0 +1,181 @@
+<div class="users-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Pengguna & Hak Akses</h1>
+      <p>Kelola pengguna dan peran akses dalam sistem SIG-Sejahtera.</p>
+    </div>
+    <span class="system-label">● Sistem Pengguna</span>
+  </div>
+
+  <!-- Ringkasan Pengguna -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">♙</div>
+      <div>
+        <span>Total Pengguna</span>
+        <h2>{{ totalPengguna }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">♛</div>
+      <div>
+        <span>Administrator</span>
+        <h2>{{ admin }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">▣</div>
+      <div>
+        <span>Penilai</span>
+        <h2>{{ penilai }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">◉</div>
+      <div>
+        <span>Pembaca</span>
+        <h2>{{ pembaca }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Daftar Pengguna -->
+  <section class="users-card">
+
+    <div class="section-header">
+      <div>
+        <h2>Daftar Pengguna</h2>
+        <p>Informasi akun dan peran setiap pengguna.</p>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterPeran">Filter Peran</label>
+        <select id="filterPeran" (change)="ubahFilter($event)">
+          <option value="Semua">Semua Peran</option>
+          <option value="Admin">Admin</option>
+          <option value="Penilai">Penilai</option>
+          <option value="Pembaca">Pembaca</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Pengguna</th>
+            <th>Email</th>
+            <th>Peran</th>
+            <th>Status</th>
+            <th>Hak Akses</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let pengguna of penggunaTersaring">
+            <td>
+              <div class="user-profile">
+                <div class="avatar">{{ pengguna.inisial }}</div>
+                <strong>{{ pengguna.nama }}</strong>
+              </div>
+            </td>
+
+            <td>{{ pengguna.email }}</td>
+
+            <td>
+              <span class="role-badge"
+                [ngClass]="{
+                  'role-admin': pengguna.peran === 'Admin',
+                  'role-penilai': pengguna.peran === 'Penilai',
+                  'role-pembaca': pengguna.peran === 'Pembaca'
+                }">
+                {{ pengguna.peran }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge"
+                [class.inactive]="pengguna.status === 'Nonaktif'">
+                {{ pengguna.status }}
+              </span>
+            </td>
+
+            <td>
+              <button class="detail-button"
+                type="button"
+                (click)="lihatHakAkses(pengguna)">
+                Lihat Hak Akses
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="penggunaTersaring.length === 0">
+            <td colspan="5" class="empty-state">
+              Tidak ada pengguna dengan peran tersebut.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <!-- Informasi Peran -->
+  <section class="roles-section">
+    <h2>Pembagian Hak Akses</h2>
+    <p class="roles-description">
+      Setiap peran memiliki batasan akses yang berbeda sesuai tugasnya.
+    </p>
+
+    <div class="roles-grid">
+
+      <div class="role-card">
+        <div class="role-card-icon red">♛</div>
+        <h3>Administrator</h3>
+        <p>Mengelola pengguna dan memiliki akses penuh terhadap sistem.</p>
+        <ul>
+          <li>Melihat seluruh data</li>
+          <li>Menambah dan mengubah data</li>
+          <li>Mengelola akun pengguna</li>
+          <li>Melihat jejak audit</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-icon green">▣</div>
+        <h3>Penilai</h3>
+        <p>Melakukan pemeriksaan dan pembaruan data penilaian parsel.</p>
+        <ul>
+          <li>Melihat data parsel</li>
+          <li>Mengubah data NJOP</li>
+          <li>Memeriksa mutu data</li>
+          <li>Melihat peta wilayah</li>
+        </ul>
+      </div>
+
+      <div class="role-card">
+        <div class="role-card-icon orange">◉</div>
+        <h3>Pembaca</h3>
+        <p>Memiliki akses untuk melihat informasi tanpa mengubah data.</p>
+        <ul>
+          <li>Melihat dashboard</li>
+          <li>Melihat peta parsel</li>
+          <li>Melihat tren dan peringkat</li>
+          <li>Melihat laporan</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <p class="data-note">
+    * Data pengguna dan pembagian hak akses merupakan simulasi frontend.
+  </p>
+
+</div>

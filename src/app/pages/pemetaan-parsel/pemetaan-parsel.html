@@ -1,7 +1,7 @@
 
 <div class="parcel-page">
 
-  <!-- JUDUL HALAMAN -->
+  <!-- HEADER -->
   <header class="parcel-header">
     <div class="title-area">
       <h1>Pemetaan Parsel</h1>
@@ -13,50 +13,50 @@
 
   <!-- FILTER -->
   <section class="filter-bar">
+
     <label>
       Kelurahan
-      <select [value]="selectedVillage"
-        (change)="selectedVillage = $any($event.target).value">
-        <option>Semua</option>
-        <option>Ditotrunan</option>
-        <option>Jogotrunan</option>
-        <option>Rogotrunan</option>
+      <select [(ngModel)]="selectedVillage">
+        <option value="Semua">Semua Kelurahan</option>
+        <option value="Ditotrunan">Ditotrunan</option>
+        <option value="Jogotrunan">Jogotrunan</option>
+        <option value="Rogotrunan">Rogotrunan</option>
       </select>
     </label>
 
     <label>
-      Pemilik
-      <select [value]="selectedOwner"
-        (change)="selectedOwner = $any($event.target).value">
-        <option>Semua (12)</option>
-        <option>PT Cahaya Mandiri</option>
-        <option>Perorangan</option>
+      Jenis Pemilik
+      <select [(ngModel)]="selectedOwner">
+        <option value="Semua (12)">Semua Pemilik</option>
+        <option value="Perorangan">Perorangan</option>
+        <option value="PT Cahaya Mandiri">PT Cahaya Mandiri</option>
       </select>
     </label>
 
     <label>
-      NJOP/m²
-      <select [value]="selectedNjop"
-        (change)="selectedNjop = $any($event.target).value">
-        <option>Rp200rb – 2jt</option>
-        <option>Di bawah Rp200rb</option>
-        <option>Di atas Rp2jt</option>
+      Rentang NJOP
+      <select [(ngModel)]="selectedNjop">
+        <option value="Rp200rb – 2jt">Rp200rb – 2jt</option>
+        <option value="Di bawah Rp200rb">Di bawah Rp200rb</option>
+        <option value="Di atas Rp2jt">Di atas Rp2jt</option>
       </select>
     </label>
 
     <button class="apply-button" type="button" (click)="terapkanFilter()">
-      Terapkan
+      Terapkan Filter
     </button>
+
   </section>
 
-  <!-- PETA DAN PANEL KANAN -->
+  <!-- GRID UTAMA -->
   <section class="main-grid">
 
     <!-- PETA -->
     <article class="panel map-panel">
+
       <div class="panel-heading">
-        <h3>Peta Bidang Tanah — warna menurut NJOP per m²</h3>
-        <span class="layer-label">parcel · gist(batas) · ST_Area() geography</span>
+        <h3>Peta Sebaran Bidang Tanah</h3>
+        <span class="layer-label">Layer: NJOP / m²</span>
       </div>
 
       <div class="map-area">
@@ -64,44 +64,55 @@
         <div class="map-tools">
           <button type="button" title="Perbesar">+</button>
           <button type="button" title="Perkecil">−</button>
-          <button type="button" title="Lokasi">⌖</button>
-          <button type="button" title="Lapisan">▣</button>
+          <button type="button" title="Reset">⌂</button>
         </div>
 
+        <!-- INFORMASI PARSEL TERPILIH -->
+        @if (adaParselDipilih && selectedParcel) {
+          <div class="map-selection">
+            <span class="selection-dot"></span>
+            <div>
+              <strong>Bidang #{{ selectedParcel.id }} dipilih</strong>
+              <small>{{ selectedParcel.nop }}</small>
+            </div>
+          </div>
+        } @else {
+          <div class="map-instruction">
+            Klik salah satu bidang tanah pada peta untuk melihat detail informasi.
+          </div>
+        }
+
+        <!-- GRID PARSEL -->
         <div class="map-grid">
+
           @for (cell of filteredParcels; track cell.id) {
             <button
               type="button"
               class="parcel-cell"
               [class.road-cell]="cell.road"
-              [style.backgroundColor]="cell.road ? null : cell.color"
-              [attr.aria-label]="'Bidang tanah ' + cell.id"
+              [class.selected-cell]="selectedParcel?.id === cell.id"
+              [style.background-color]="cell.color"
+              [attr.aria-label]="'Pilih bidang tanah ' + cell.id"
+              [attr.title]="'Bidang #' + cell.id"
               (click)="pilihParsel(cell.id)">
             </button>
           }
+
         </div>
 
-        <div class="map-selection">
-          <span class="selection-dot"></span>
-          <div>
-            <strong>NOP {{ selectedParcel.nop }}</strong>
-            <small>{{ selectedParcel.area }} · {{ selectedParcel.total }}</small>
-            <small>{{ selectedParcel.owner }}</small>
+        <!-- LEGENDA -->
+        <div class="map-legend">
+          <span>Intensitas NJOP / m²</span>
+          <div class="legend-gradient"></div>
+          <div class="legend-values">
+            <span>Rendah</span>
+            <span>Tinggi</span>
           </div>
         </div>
 
         <div class="map-scale">
-          <span>1 km</span>
+          <span>500 m</span>
           <div></div>
-        </div>
-
-        <div class="map-legend">
-          <span>NJOP / m² (Rp ribu)</span>
-          <div class="legend-gradient"></div>
-          <div class="legend-values">
-            <small>200</small>
-            <small>2.000</small>
-          </div>
         </div>
 
       </div>
@@ -110,135 +121,232 @@
     <!-- PANEL KANAN -->
     <aside class="right-panels">
 
-      <!-- DETAIL PARSEL -->
+      <!-- DETAIL BIDANG -->
       <article class="panel detail-panel">
+
         <div class="panel-heading">
           <h3>Detail Bidang Terpilih</h3>
-          <span class="table-name">v_bidang_parsel</span>
-        </div>
-
-        <div class="detail-list">
-          <div><span>NOP</span><strong>{{ selectedParcel.nop }}</strong></div>
-          <div><span>Pemilik</span><strong>{{ selectedParcel.owner }}</strong></div>
-          <div><span>Luas</span><strong>{{ selectedParcel.area }}</strong></div>
-          <div><span>NJOP/m²</span><strong>{{ selectedParcel.njop }}</strong></div>
-          <div class="total-row"><span>Total NJOP</span><strong>{{ selectedParcel.total }}</strong></div>
-          <div><span>Centroid</span><strong>{{ selectedParcel.centroid }}</strong></div>
-          <div><span>Jarak ke gudang</span><strong>{{ selectedParcel.distance }}</strong></div>
-        </div>
-      </article>
-
-     <article class="panel edit-panel">
-  <button
-  type="button"
-  class="edit-button"
-  (click)="resetForm()">
-  Reset Form
-</button>
-
-  <form class="parcel-edit-form"
-    (submit)="$event.preventDefault(); simpanEdit()">
-
-    <div class="form-field">
-      <label for="owner">Nama Pemilik</label>
-      <input id="owner" type="text"
-        name="owner"
-        [(ngModel)]="formEdit.owner">
-    </div>
-
-    <div class="form-field">
-      <label for="area">Luas Tanah (m²)</label>
-      <input id="area" type="number"
-        name="area"
-        [(ngModel)]="formEdit.area">
-    </div>
-
-    <div class="form-field">
-      <label for="njop">NJOP per m² (Rp)</label>
-      <input id="njop" type="number"
-        name="njop"
-        [(ngModel)]="formEdit.njop">
-    </div>
-
-    <button type="submit" class="save-button">
-      Simpan Perubahan
-    </button>
-  </form>
-</article>
-
-      <!-- MUTU DATA -->
-      <article class="panel quality-panel">
-        <div class="panel-heading">
-          <h3>Pemeriksaan Mutu Data Spasial</h3>
-          <span class="table-name">ST_Valid · ST_Contains</span>
-        </div>
-
-        <div class="quality-list">
-          @for (item of qualityChecks; track item.label) {
-            <div class="quality-item">
-              <span class="quality-status" [class]="item.status"></span>
-              <span class="quality-label">{{ item.label }}</span>
-              <strong>{{ item.count }}</strong>
-            </div>
+          @if (adaParselDipilih) {
+            <span class="layer-label">Terpilih</span>
           }
         </div>
 
-        <div class="quality-note">
-          Tumpang tindih: LUM-PB 91,3 km² · SBY-SDA 102,5 km².
-          Perlu konfirmasi pemilik data.
+        @if (adaParselDipilih && selectedParcel) {
+
+          <div class="detail-list">
+
+            <div>
+              <span>ID Bidang</span>
+              <strong>#{{ selectedParcel.id }}</strong>
+            </div>
+
+            <div>
+              <span>NOP</span>
+              <strong>{{ selectedParcel.nop }}</strong>
+            </div>
+
+            <div>
+              <span>Pemilik</span>
+              <strong>{{ selectedParcel.owner }}</strong>
+            </div>
+
+            <div>
+              <span>Luas Tanah</span>
+              <strong>{{ selectedParcel.area }}</strong>
+            </div>
+
+            <div>
+              <span>NJOP / m²</span>
+              <strong>{{ selectedParcel.njop }}</strong>
+            </div>
+
+            <div class="total-row">
+              <span>Total NJOP</span>
+              <strong>{{ selectedParcel.total }}</strong>
+            </div>
+
+            <div>
+              <span>Centroid</span>
+              <strong>{{ selectedParcel.centroid }}</strong>
+            </div>
+
+            <div>
+              <span>Jarak</span>
+              <strong>{{ selectedParcel.distance }}</strong>
+            </div>
+
+          </div>
+
+        } @else {
+
+          <div class="empty-detail-content">
+            <p>Belum ada bidang yang dipilih.</p>
+            <small>
+              Klik salah satu kotak parcel pada peta untuk melihat informasi.
+            </small>
+          </div>
+
+        }
+
+      </article>
+
+      <!-- FORM EDIT -->
+      @if (adaParselDipilih && selectedParcel && formEditTerbuka) {
+
+        <article class="panel edit-panel">
+
+          <div class="panel-heading">
+            <h3>Edit Data Bidang</h3>
+            <button
+              type="button"
+              class="edit-button"
+              (click)="resetForm()">
+              Reset
+            </button>
+          </div>
+
+          <div class="parcel-edit-form">
+
+            <div class="form-field">
+              <label>Nama Pemilik</label>
+              <input
+                type="text"
+                [(ngModel)]="formEdit.owner">
+            </div>
+
+            <div class="form-field">
+              <label>Luas Tanah (m²)</label>
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="formEdit.area">
+            </div>
+
+            <div class="form-field">
+              <label>NJOP / m² (Rp)</label>
+              <input
+                type="number"
+                min="0"
+                [(ngModel)]="formEdit.njop">
+            </div>
+
+            <button
+              type="button"
+              class="save-button"
+              (click)="simpanEdit()">
+              Simpan Perubahan
+            </button>
+
+          </div>
+
+        </article>
+
+      }
+
+      <!-- MUTU DATA -->
+      <article class="panel quality-panel">
+
+        <div class="panel-heading">
+          <h3>Pemeriksaan Mutu Data Spasial</h3>
+          <span class="table-name">Data Quality</span>
         </div>
+
+        <div class="quality-list">
+
+          @for (item of qualityChecks; track item.label) {
+            <div class="quality-item">
+
+              <span
+                class="quality-status"
+                [class.good]="item.status === 'good'"
+                [class.warning]="item.status === 'warning'"
+                [class.danger]="item.status === 'danger'">
+              </span>
+
+              <span class="quality-label">{{ item.label }}</span>
+              <strong>{{ item.count }}</strong>
+
+            </div>
+          }
+
+        </div>
+
+        <div class="quality-note">
+          Pemeriksaan kualitas data dilakukan terhadap geometri, kepemilikan,
+          dan batas wilayah bidang tanah.
+        </div>
+
       </article>
 
     </aside>
+
   </section>
 
   <!-- BAGIAN BAWAH -->
   <section class="bottom-grid">
 
-    <!-- AUDIT -->
+    <!-- AUDIT LOG -->
     <article class="panel audit-panel">
+
       <div class="panel-heading">
-        <h3>Jejak Audit Perubahan Data</h3>
-        <span class="table-name">audit_log · trigger log_hapus</span>
+        <h3>Riwayat Aktivitas Data</h3>
+        <span class="table-name">Audit Log</span>
       </div>
 
       <div class="audit-list">
-        @for (log of auditLogs; track log.time) {
+
+        @for (log of auditLogs; track $index) {
           <div class="audit-row">
+
             <span class="audit-time">{{ log.time }}</span>
-            <span class="audit-action" [class]="log.action.toLowerCase()">
+
+            <span
+              class="audit-action"
+              [class.update]="log.action === 'UPDATE'"
+              [class.insert]="log.action === 'INSERT'"
+              [class.delete]="log.action === 'DELETE'">
               {{ log.action }}
             </span>
+
             <span class="audit-detail">{{ log.detail }}</span>
             <span class="audit-user">{{ log.user }}</span>
+
           </div>
         }
+
       </div>
+
     </article>
 
     <!-- KINERJA KUERI -->
     <article class="panel performance-panel">
+
       <div class="panel-heading">
-        <h3>Kinerja Kueri — sebelum vs sesudah optimasi</h3>
-        <span class="table-name">EXPLAIN (ANALYZE, BUFFERS)</span>
+        <h3>Performa Kueri Spasial</h3>
+        <span class="table-name">Query Performance</span>
       </div>
 
       <div class="performance-list">
+
         @for (query of queries; track query.label) {
           <div class="performance-row">
+
             <span class="query-name">{{ query.label }}</span>
-            <strong class="before-time">{{ query.before }}</strong>
+            <span class="before-time">{{ query.before }}</span>
             <span class="query-arrow">→</span>
-            <strong class="after-time">{{ query.after }}</strong>
-            <span class="improvement">{{ query.improvement }}</span>
+            <span class="after-time">{{ query.after }}</span>
+            <strong class="improvement">{{ query.improvement }}</strong>
+
           </div>
         }
+
       </div>
 
       <div class="performance-note">
-        Peningkatan indeks sebagai rekomendasi perbaikan kinerja dengan
-        EXPLAIN ANALYZE. Hasil pengujian perlu disesuaikan dengan data aktual.
+        Perbandingan waktu eksekusi kueri sebelum dan sesudah optimasi indeks
+        spasial dan materialisasi data.
       </div>
+
     </article>
 
   </section>

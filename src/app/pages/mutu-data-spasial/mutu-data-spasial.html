@@ -1,0 +1,154 @@
+<div class="quality-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Mutu Data Spasial</h1>
+      <p>Pemantauan kualitas dan validitas data spasial bidang tanah.</p>
+    </div>
+    <span class="update-label">Data diperbarui: Hari ini</span>
+  </div>
+
+  <div class="quality-summary">
+    <div class="summary-card">
+      <div class="summary-icon blue">▦</div>
+      <div>
+        <p>Total Data Parsel</p>
+        <h2>{{ totalParsel | number }}</h2>
+        <small>Seluruh bidang tanah</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">✓</div>
+      <div>
+        <p>Geometri Valid</p>
+        <h2>{{ geometriValid | number }}</h2>
+        <small>Geometri sesuai standar</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">!</div>
+      <div>
+        <p>Geometri Tidak Valid</p>
+        <h2>{{ geometriTidakValid | number }}</h2>
+        <small>Memerlukan perbaikan</small>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">⌖</div>
+      <div>
+        <p>Parsel di Luar Wilayah</p>
+        <h2>{{ parselDiLuarWilayah | number }}</h2>
+        <small>Di luar batas administrasi</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="quality-grid">
+
+    <section class="quality-card completeness-card">
+      <div class="section-heading">
+        <div>
+          <h3>Kelengkapan Data Spasial</h3>
+          <p>Persentase atribut data parsel yang telah terisi.</p>
+        </div>
+        <span class="status-badge">Baik</span>
+      </div>
+
+      <div class="completion-value">
+        <strong>{{ kelengkapanData }}%</strong>
+        <span>Kelengkapan data</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="kelengkapanData"></div>
+      </div>
+
+      <div class="progress-caption">
+        <span>0%</span>
+        <span>100%</span>
+      </div>
+    </section>
+
+    <section class="quality-card">
+      <div class="section-heading">
+        <div>
+          <h3>Ringkasan Pemeriksaan</h3>
+          <p>Status pemeriksaan kualitas data.</p>
+        </div>
+      </div>
+
+      <div class="check-item">
+        <span class="check-dot green-dot"></span>
+        <span>Geometri valid</span>
+        <strong>{{ geometriValid }}</strong>
+      </div>
+
+      <div class="check-item">
+        <span class="check-dot red-dot"></span>
+        <span>Geometri tidak valid</span>
+        <strong>{{ geometriTidakValid }}</strong>
+      </div>
+
+      <div class="check-item">
+        <span class="check-dot orange-dot"></span>
+        <span>Di luar wilayah</span>
+        <strong>{{ parselDiLuarWilayah }}</strong>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="quality-card inspection-card">
+    <div class="section-heading">
+      <div>
+        <h3>Daftar Pemeriksaan Data</h3>
+        <p>Contoh data parsel yang membutuhkan pemeriksaan lebih lanjut.</p>
+      </div>
+      <span class="total-label">{{ daftarPemeriksaan.length }} Data</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>NO</th>
+            <th>NOMOR OBJEK PAJAK (NOP)</th>
+            <th>JENIS MASALAH</th>
+            <th>KETERANGAN</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of daftarPemeriksaan; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td class="nop">{{ item.nop }}</td>
+            <td>{{ item.masalah }}</td>
+            <td>{{ item.keterangan }}</td>
+            <td>
+              <span
+                class="table-status"
+                [class.status-danger]="item.status === 'Perlu Perbaikan'"
+                [class.status-warning]="item.status === 'Pemeriksaan'">
+                {{ item.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="quality-note">
+    <span class="note-icon">i</span>
+    <p>
+      Pemeriksaan mutu data mencakup validitas geometri menggunakan
+      ST_IsValid dan kesesuaian lokasi parsel terhadap batas wilayah
+      menggunakan ST_Contains. Data yang ditampilkan merupakan simulasi frontend.
+    </p>
+  </div>
+
+</div>

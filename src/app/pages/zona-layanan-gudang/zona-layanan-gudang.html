@@ -1,0 +1,206 @@
+
+<div class="zone-page">
+
+  <div class="page-header">
+    <div>
+      <span class="eyebrow">ANALISIS DISTRIBUSI</span>
+      <h1>Zona Layanan Gudang</h1>
+      <p>Visualisasi jangkauan layanan gudang dan distribusi kiriman di wilayah Lumajang.</p>
+    </div>
+    <span class="live-status">● Data simulasi</span>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span>Total Gudang</span>
+      <h2>8</h2>
+      <small>Lokasi gudang aktif</small>
+    </div>
+    <div class="summary-card">
+      <span>Kiriman Terlayani</span>
+      <h2>1.284</h2>
+      <small class="positive">Dalam zona layanan</small>
+    </div>
+    <div class="summary-card">
+      <span>Kiriman Belum Terlayani</span>
+      <h2>216</h2>
+      <small class="negative">Di luar zona layanan</small>
+    </div>
+    <div class="summary-card">
+      <span>Cakupan Layanan</span>
+      <h2>85,6%</h2>
+      <small>Persentase kiriman terlayani</small>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <section class="panel map-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Peta Zona Layanan Gudang</h3>
+          <p>Persebaran gudang dan jangkauan distribusi</p>
+        </div>
+        <span class="map-label">LUMAJANG</span>
+      </div>
+
+      <div class="map-area">
+
+        <div class="map-road road-one"></div>
+        <div class="map-road road-two"></div>
+        <div class="map-road road-three"></div>
+        <div class="map-road road-four"></div>
+
+        <div class="map-region region-one"></div>
+        <div class="map-region region-two"></div>
+        <div class="map-region region-three"></div>
+
+        <div class="service-zone zone-one"></div>
+        <div class="service-zone zone-two"></div>
+        <div class="service-zone zone-three"></div>
+
+        <div class="warehouse warehouse-one">G1</div>
+        <div class="warehouse warehouse-two">G2</div>
+        <div class="warehouse warehouse-three">G3</div>
+        <div class="warehouse warehouse-four">G4</div>
+
+        <div class="delivery-point point-one"></div>
+        <div class="delivery-point point-two"></div>
+        <div class="delivery-point point-three"></div>
+        <div class="delivery-point point-four"></div>
+        <div class="delivery-point point-five"></div>
+        <div class="delivery-point point-six"></div>
+
+        <span class="region-name region-name-one">Lumajang</span>
+        <span class="region-name region-name-two">Sukodono</span>
+        <span class="region-name region-name-three">Tekung</span>
+
+        <div class="map-legend">
+          <span><i class="legend-warehouse"></i> Lokasi Gudang</span>
+          <span><i class="legend-zone"></i> Zona Layanan</span>
+          <span><i class="legend-point"></i> Titik Kiriman</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="panel control-panel">
+      <h3>Pengaturan Radius Gudang</h3>
+      <p class="panel-description">
+        Atur radius jangkauan untuk melihat perubahan cakupan layanan.
+      </p>
+
+      <div class="radius-value">
+        <span>Radius layanan</span>
+        <strong>{{ radius }} km</strong>
+      </div>
+
+      <input
+        type="range"
+        min="1"
+        max="30"
+        step="1"
+        [value]="radius"
+        (input)="ubahRadius($event)"
+      >
+
+      <div class="range-labels">
+        <span>1 km</span>
+        <span>30 km</span>
+      </div>
+
+      <button class="reset-button" (click)="resetRadius()">
+        Reset Radius
+      </button>
+
+      <div class="divider"></div>
+
+      <h4>Informasi Jangkauan</h4>
+
+      <div class="info-row">
+        <span>Radius saat ini</span>
+        <strong>{{ radius }} km</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Gudang aktif</span>
+        <strong>8 gudang</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Kiriman terlayani</span>
+        <strong>{{ kirimanTerlayani }}</strong>
+      </div>
+
+      <div class="info-row">
+        <span>Kiriman belum terlayani</span>
+        <strong>{{ kirimanBelumTerlayani }}</strong>
+      </div>
+
+      <div class="coverage-box">
+        <div class="coverage-header">
+          <span>Cakupan layanan</span>
+          <strong>{{ cakupan }}%</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" [style.width.%]="cakupan"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="panel warehouse-table">
+    <div class="panel-heading">
+      <div>
+        <h3>Daftar Gudang</h3>
+        <p>Informasi lokasi dan kapasitas layanan gudang</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Kode</th>
+            <th>Nama Gudang</th>
+            <th>Wilayah</th>
+            <th>Kapasitas</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>G-001</td>
+            <td>Gudang Pusat Lumajang</td>
+            <td>Lumajang</td>
+            <td>500 kiriman</td>
+            <td><span class="status-active">Aktif</span></td>
+          </tr>
+          <tr>
+            <td>G-002</td>
+            <td>Gudang Sukodono</td>
+            <td>Sukodono</td>
+            <td>350 kiriman</td>
+            <td><span class="status-active">Aktif</span></td>
+          </tr>
+          <tr>
+            <td>G-003</td>
+            <td>Gudang Tekung</td>
+            <td>Tekung</td>
+            <td>300 kiriman</td>
+            <td><span class="status-active">Aktif</span></td>
+          </tr>
+          <tr>
+            <td>G-004</td>
+            <td>Gudang Yosowilangun</td>
+            <td>Yosowilangun</td>
+            <td>250 kiriman</td>
+            <td><span class="status-active">Aktif</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>

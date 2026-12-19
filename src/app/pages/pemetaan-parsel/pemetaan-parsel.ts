@@ -34,33 +34,24 @@ interface ParcelDetail {
 })
 export class PemetaanParsel {
 
-  // FORMAT ANGKA
   formatAngka(nilai: number): string {
     return new Intl.NumberFormat('id-ID', {
       maximumFractionDigits: 1
     }).format(nilai);
   }
 
-  // DATA PARSEL SIMULASI
   parcels: ParcelCell[] = Array.from(
     { length: 420 },
     (_, index) => {
       const id = index + 1;
       const row = Math.floor(index / 30);
       const col = index % 30;
-
       const road = row === 7 || row === 8;
 
       const colors = [
-        '#16834a',
-        '#259d59',
-        '#43ad68',
-        '#70c77f',
-        '#8bd18e',
-        '#b1dda8',
-        '#d0e8c5',
-        '#168d50',
-        '#36a45e'
+        '#16834a', '#259d59', '#43ad68',
+        '#70c77f', '#8bd18e', '#b1dda8',
+        '#d0e8c5', '#168d50', '#36a45e'
       ];
 
       const colorIndex =
@@ -80,6 +71,16 @@ export class PemetaanParsel {
         ? `Pemilik Perorangan ${String(id).padStart(3, '0')}`
         : 'PT Cahaya Mandiri';
 
+      let njopValue: number;
+
+      if (id % 4 === 0 || id % 4 === 1) {
+        njopValue = 80000 + ((id * 37000) % 120000);
+      } else if (id % 4 === 2) {
+        njopValue = 2100000 + ((id * 37000) % 900000);
+      } else {
+        njopValue = 500000 + ((id * 51000) % 1400000);
+      }
+
       return {
         id,
         color: colors[colorIndex],
@@ -89,15 +90,21 @@ export class PemetaanParsel {
         ownerType,
         village: villages[(id - 1) % villages.length],
         areaValue: 500 + ((id * 137) % 15000) / 10,
-        njopValue: 200000 + ((id * 137000) % 2800001)
+        njopValue
       };
     }
   );
 
   // PARSEL TERPILIH
-  selectedParcel: ParcelDetail = this.buatDetail(this.parcels[0]);
+
+  selectedParcel: ParcelDetail | null = null;
+
+  get adaParselDipilih(): boolean {
+    return this.selectedParcel !== null;
+  }
 
   // FILTER
+
   selectedVillage = 'Semua';
   selectedOwner = 'Semua (12)';
   selectedNjop = 'Rp200rb – 2jt';
@@ -106,10 +113,10 @@ export class PemetaanParsel {
   appliedOwner = 'Semua (12)';
   appliedNjop = 'Rp200rb – 2jt';
 
-  appliedFilter = false;
-
   get filteredParcels(): ParcelCell[] {
     return this.parcels.filter(parcel => {
+      if (parcel.road) return false;
+
       const villageMatch =
         this.appliedVillage === 'Semua' ||
         parcel.village === this.appliedVillage;
@@ -138,10 +145,20 @@ export class PemetaanParsel {
     this.appliedVillage = this.selectedVillage;
     this.appliedOwner = this.selectedOwner;
     this.appliedNjop = this.selectedNjop;
-    this.appliedFilter = true;
+
+    if (
+      this.selectedParcel &&
+      !this.filteredParcels.some(
+        parcel => parcel.id === this.selectedParcel!.id
+      )
+    ) {
+      this.selectedParcel = null;
+      this.formEditTerbuka = false;
+    }
   }
 
-  // MEMBUAT DETAIL PARSEL
+  // DETAIL PARSEL
+
   buatDetail(parcel: ParcelCell): ParcelDetail {
     const total = parcel.areaValue * parcel.njopValue;
 
@@ -158,44 +175,64 @@ export class PemetaanParsel {
   }
 
   // MEMILIH PARSEL
+
   pilihParsel(id: number): void {
     const parcel = this.parcels.find(item => item.id === id);
 
-    if (!parcel) return;
+    if (!parcel || parcel.road) {
+      return;
+    }
 
     this.selectedParcel = this.buatDetail(parcel);
-    this.bukaFormEdit();
+
+    this.formEdit = {
+      owner: parcel.owner,
+      area: String(parcel.areaValue),
+      njop: String(parcel.njopValue)
+    };
+
+    this.formEditTerbuka = true;
+
+    console.log('PARSEL DIPILIH:', this.selectedParcel);
   }
 
   // FORM EDIT
-  formEditTerbuka = true;
+
+  formEditTerbuka = false;
 
   formEdit = {
-    owner: 'PT Cahaya Mandiri',
-    area: '513.7',
-    njop: '337000'
+    owner: '',
+    area: '',
+    njop: ''
   };
 
   bukaFormEdit(): void {
+    if (!this.selectedParcel) return;
+
+    const parcel = this.parcels.find(
+      item => item.id === this.selectedParcel!.id
+    );
+
+    if (!parcel) return;
+
     this.formEdit = {
-      owner: this.selectedParcel.owner,
-      area: this.selectedParcel.area
-        .replace(/\./g, '')
-        .replace(',', '.')
-        .replace(' m²', ''),
-      njop: this.selectedParcel.njop.replace(/\D/g, '')
+      owner: parcel.owner,
+      area: String(parcel.areaValue),
+      njop: String(parcel.njopValue)
     };
 
     this.formEditTerbuka = true;
   }
 
-  // RESET FORM
   resetForm(): void {
     this.bukaFormEdit();
   }
 
   // SIMPAN PERUBAHAN
+
   simpanEdit(): void {
+    if (!this.selectedParcel) return;
+
     const owner = this.formEdit.owner.trim();
     const area = Number(this.formEdit.area);
     const njop = Number(this.formEdit.njop);
@@ -212,7 +249,7 @@ export class PemetaanParsel {
     }
 
     const parcel = this.parcels.find(
-      item => item.id === this.selectedParcel.id
+      item => item.id === this.selectedParcel!.id
     );
 
     if (!parcel) return;
@@ -220,18 +257,17 @@ export class PemetaanParsel {
     const oldOwner = parcel.owner;
     const oldNjop = parcel.njopValue;
 
-    // UPDATE DATA PARSEL
     parcel.owner = owner;
-    parcel.ownerType = owner === 'PT Cahaya Mandiri'
-      ? 'PT Cahaya Mandiri'
-      : 'Perorangan';
+    parcel.ownerType =
+      owner === 'PT Cahaya Mandiri'
+        ? 'PT Cahaya Mandiri'
+        : 'Perorangan';
 
     parcel.areaValue = area;
     parcel.njopValue = njop;
 
     this.selectedParcel = this.buatDetail(parcel);
 
-    // AUDIT LOG
     const waktu = new Date().toLocaleTimeString('id-ID', {
       hour12: false
     });
@@ -239,7 +275,8 @@ export class PemetaanParsel {
     this.auditLogs.unshift({
       time: waktu,
       action: 'UPDATE',
-      detail: `parsel #${parcel.id} · pemilik: ${oldOwner} → ${owner} · NJOP: ${oldNjop} → ${njop}`,
+      detail:
+        `parsel #${parcel.id} · pemilik: ${oldOwner} → ${owner} · NJOP: ${oldNjop} → ${njop}`,
       user: 'admin_gis'
     });
 
@@ -249,6 +286,7 @@ export class PemetaanParsel {
   }
 
   // AUDIT LOG
+
   auditLogs = [
     {
       time: '15:12:08',
@@ -283,6 +321,7 @@ export class PemetaanParsel {
   ];
 
   // PEMERIKSAAN MUTU DATA
+
   qualityChecks = [
     { label: 'Geometri parsel tidak sah', count: '0', status: 'good' },
     { label: 'Parsel tanpa pemilik', count: '0', status: 'good' },
@@ -291,6 +330,7 @@ export class PemetaanParsel {
   ];
 
   // KINERJA KUERI
+
   queries = [
     {
       label: 'titik dalam poligon (ST_Within)',

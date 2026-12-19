@@ -1,0 +1,135 @@
+<div class="performance-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Kinerja Query</h1>
+      <p>Perbandingan performa sistem sebelum dan sesudah optimasi.</p>
+    </div>
+    <span class="update-label">● Data Simulasi</span>
+  </div>
+
+  <!-- Kartu Ringkasan -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">◷</div>
+      <div>
+        <span>Rata-rata Sebelum Optimasi</span>
+        <h2>{{ rataSebelum }} <small>ms</small></h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">◷</div>
+      <div>
+        <span>Rata-rata Sesudah Optimasi</span>
+        <h2>{{ rataSesudah }} <small>ms</small></h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon purple">↗</div>
+      <div>
+        <span>Peningkatan Kecepatan</span>
+        <h2>{{ peningkatan }}<small>%</small></h2>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">▤</div>
+      <div>
+        <span>Pengurangan Buffer</span>
+        <h2>{{ penguranganBuffer }}<small>%</small></h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Perbandingan Waktu -->
+  <section class="performance-card">
+    <div class="section-heading">
+      <div>
+        <h2>Perbandingan Waktu Eksekusi</h2>
+        <p>Waktu yang dibutuhkan setiap query sebelum dan sesudah optimasi.</p>
+      </div>
+      <span class="unit-label">Milidetik (ms)</span>
+    </div>
+
+    <div class="comparison-legend">
+      <span><i class="legend-before"></i> Sebelum Optimasi</span>
+      <span><i class="legend-after"></i> Sesudah Optimasi</span>
+    </div>
+
+    <div class="query-list">
+      <div class="query-item" *ngFor="let item of dataPerforma">
+        <h3>{{ item.nama }}</h3>
+
+        <div class="bar-row">
+          <span>Sebelum</span>
+          <div class="bar-track">
+            <div class="bar-fill before"
+              [style.width.%]="item.sebelum / 1200 * 100">
+            </div>
+          </div>
+          <strong>{{ item.sebelum }} ms</strong>
+        </div>
+
+        <div class="bar-row">
+          <span>Sesudah</span>
+          <div class="bar-track">
+            <div class="bar-fill after"
+              [style.width.%]="item.sesudah / 1200 * 100">
+            </div>
+          </div>
+          <strong>{{ item.sesudah }} ms</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Perbandingan Buffer -->
+  <section class="performance-card">
+    <div class="section-heading">
+      <div>
+        <h2>Penggunaan Buffer</h2>
+        <p>Perbandingan jumlah blok buffer yang digunakan oleh query.</p>
+      </div>
+      <span class="unit-label">Blok</span>
+    </div>
+
+    <div class="buffer-grid">
+      <div class="buffer-card" *ngFor="let item of dataPerforma">
+        <h3>{{ item.nama }}</h3>
+
+        <div class="buffer-values">
+          <div>
+            <span>Sebelum</span>
+            <strong>{{ item.bufferSebelum }}</strong>
+          </div>
+          <div>
+            <span>Sesudah</span>
+            <strong>{{ item.bufferSesudah }}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kesimpulan -->
+  <section class="performance-note">
+    <div class="note-icon">✓</div>
+    <div>
+      <h3>Ringkasan Hasil Optimasi</h3>
+      <p>
+        Berdasarkan data simulasi, optimasi query menunjukkan waktu eksekusi
+        yang lebih singkat dan penggunaan buffer yang lebih rendah.
+        Hal ini menggambarkan peningkatan efisiensi kinerja sistem.
+      </p>
+    </div>
+  </section>
+
+  <p class="data-note">
+    * Seluruh angka merupakan data simulasi frontend dan bukan hasil pengujian database sebenarnya.
+  </p>
+
+</div>

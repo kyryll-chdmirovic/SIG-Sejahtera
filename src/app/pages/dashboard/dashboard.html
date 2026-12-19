@@ -12,31 +12,45 @@
 
   <!-- FILTER -->
   <section class="filter-bar">
-    <label>Periode
-      <select>
-        <option>Periode 2022–2025</option>
+    <label>
+      Periode
+      <select [(ngModel)]="periode">
+        <option *ngFor="let item of daftarPeriode" [value]="item">
+          {{ item }}
+        </option>
       </select>
     </label>
 
-    <label>Wilayah
-      <select>
-        <option>Semua Wilayah</option>
+    <label>
+      Wilayah
+      <select [(ngModel)]="wilayah">
+        <option *ngFor="let item of daftarWilayah" [value]="item">
+          {{ item }}
+        </option>
       </select>
     </label>
 
-    <label>Kanal
-      <select>
-        <option>Semua Kanal</option>
+    <label>
+      Kanal
+      <select [(ngModel)]="kanal">
+        <option *ngFor="let item of daftarKanal" [value]="item">
+          {{ item }}
+        </option>
       </select>
     </label>
 
-    <label>Status
-      <select>
-        <option>Semua Status</option>
+    <label>
+      Status
+      <select [(ngModel)]="status">
+        <option *ngFor="let item of daftarStatus" [value]="item">
+          {{ item }}
+        </option>
       </select>
     </label>
 
-    <button type="button">Terapkan</button>
+    <button type="button" (click)="terapkanFilter()">
+      Terapkan
+    </button>
 
     <button
       type="button"
@@ -46,37 +60,37 @@
     </button>
   </section>
 
-  <!-- LIMA KPI -->
+  <!-- KPI -->
   <section class="kpi-grid">
 
     <article class="kpi-card">
       <span>Total Omzet</span>
-      <h2>—</h2>
-      <small>Nilai penjualan</small>
+      <h2>{{ formatRupiah(totalOmzet) }}</h2>
+      <small>Omzet seluruh wilayah</small>
     </article>
 
     <article class="kpi-card">
       <span>Total Kiriman</span>
-      <h2>—</h2>
-      <small>Jumlah pengiriman</small>
+      <h2>{{ formatAngka(totalKiriman) }}</h2>
+      <small>Jumlah kiriman tercatat</small>
     </article>
 
     <article class="kpi-card">
       <span>Pelanggan Aktif</span>
-      <h2>—</h2>
-      <small>Pelanggan terdata</small>
+      <h2>{{ formatAngka(pelangganAktif) }}</h2>
+      <small>Pelanggan terlayani</small>
     </article>
 
     <article class="kpi-card warning">
-      <span>Di Luar Jangkauan</span>
-      <h2>—</h2>
-      <small>Kiriman tidak terlayani</small>
+      <span>Kiriman di Luar Jangkauan</span>
+      <h2>{{ formatAngka(luarJangkauan) }}</h2>
+      <small>Kiriman belum terjangkau gudang</small>
     </article>
 
     <article class="kpi-card danger">
       <span>Anomali Lokasi</span>
-      <h2>—</h2>
-      <small>Lokasi bermasalah</small>
+      <h2>{{ formatAngka(anomaliLokasi) }}</h2>
+      <small>Data lokasi perlu diperiksa</small>
     </article>
 
   </section>
@@ -86,62 +100,183 @@
 
     <!-- PETA -->
     <article class="panel map-panel">
+
       <div class="panel-header">
         <h3>Peta Koroplet Omzet per Wilayah</h3>
-        <span>8 wilayah</span>
+        <span>8 Wilayah</span>
       </div>
 
       <div class="map-placeholder">
-        <div class="map-message">
-          <h3>PETA WILAYAH</h3>
-          <p>Peta spasial akan ditampilkan di area ini.</p>
-          <small>Menunggu data GeoJSON dari backend</small>
+
+        <div class="illustration-map">
+
+          <div
+            class="map-region region-lumajang"
+            [class.selected]="wilayahDipilih === 'Lumajang'"
+            (click)="pilihWilayah('Lumajang')">
+            Lumajang
+          </div>
+
+          <div
+            class="map-region region-senduro"
+            [class.selected]="wilayahDipilih === 'Senduro'"
+            (click)="pilihWilayah('Senduro')">
+            Senduro
+          </div>
+
+          <div
+            class="map-region region-sukodono"
+            [class.selected]="wilayahDipilih === 'Sukodono'"
+            (click)="pilihWilayah('Sukodono')">
+            Sukodono
+          </div>
+
+          <div
+            class="map-region region-tekung"
+            [class.selected]="wilayahDipilih === 'Tekung'"
+            (click)="pilihWilayah('Tekung')">
+            Tekung
+          </div>
+
+          <div
+            class="map-region region-yosowilangun"
+            [class.selected]="wilayahDipilih === 'Yosowilangun'"
+            (click)="pilihWilayah('Yosowilangun')">
+            Yosowilangun
+          </div>
+
+          <div
+            class="map-region region-tempeh"
+            [class.selected]="wilayahDipilih === 'Tempeh'"
+            (click)="pilihWilayah('Tempeh')">
+            Tempeh
+          </div>
+
+          <div
+            class="map-region region-kunir"
+            [class.selected]="wilayahDipilih === 'Kunir'"
+            (click)="pilihWilayah('Kunir')">
+            Kunir
+          </div>
+
+          <div
+            class="map-region region-pasirian"
+            [class.selected]="wilayahDipilih === 'Pasirian'"
+            (click)="pilihWilayah('Pasirian')">
+            Pasirian
+          </div>
+
+          <!-- GUDANG -->
+          <div class="map-pin pin-one" *ngIf="layer.gudang">G1</div>
+          <div class="map-pin pin-two" *ngIf="layer.gudang">G2</div>
+          <div class="map-pin pin-three" *ngIf="layer.gudang">G3</div>
+
+          <!-- TITIK KIRIMAN -->
+          <div class="delivery-dot" *ngIf="layer.kiriman"></div>
+          <div class="delivery-dot dot-two" *ngIf="layer.kiriman"></div>
+          <div class="delivery-dot dot-three" *ngIf="layer.kiriman"></div>
+          <div class="delivery-dot dot-four" *ngIf="layer.kiriman"></div>
+
+          <!-- ZONA LAYANAN -->
+          <div class="map-zone" *ngIf="layer.zona"></div>
+
+          <!-- PARSEL -->
+          <div class="parcel-mark" *ngIf="layer.parsel"></div>
+
         </div>
+
       </div>
 
+      <!-- LEGENDA -->
+      <div class="map-legend">
+        <strong>Keterangan Omzet:</strong>
+        <span><i class="legend-high"></i> Tinggi</span>
+        <span><i class="legend-medium"></i> Sedang</span>
+        <span><i class="legend-low"></i> Rendah</span>
+      </div>
+
+      <!-- LAPISAN PETA -->
       <div class="map-layers">
         <strong>Lapisan Peta</strong>
-        <label><input type="checkbox" checked> Batas Wilayah</label>
-        <label><input type="checkbox" checked> Gudang</label>
-        <label><input type="checkbox"> Zona Layanan</label>
-        <label><input type="checkbox"> Titik Kiriman</label>
-        <label><input type="checkbox"> Parsel</label>
+
+        <label>
+          <input type="checkbox" [(ngModel)]="layer.batas">
+          Batas Wilayah
+        </label>
+
+        <label>
+          <input type="checkbox" [(ngModel)]="layer.gudang">
+          Gudang
+        </label>
+
+        <label>
+          <input type="checkbox" [(ngModel)]="layer.zona">
+          Zona Layanan
+        </label>
+
+        <label>
+          <input type="checkbox" [(ngModel)]="layer.kiriman">
+          Titik Kiriman
+        </label>
+
+        <label>
+          <input type="checkbox" [(ngModel)]="layer.parsel">
+          Parsel
+        </label>
       </div>
+
     </article>
 
     <!-- KOLOM KANAN -->
     <div class="right-column">
 
+      <!-- PERINGKAT WILAYAH -->
       <article class="panel ranking-panel">
+
         <div class="panel-header">
           <h3>Peringkat Wilayah</h3>
+          <span>Omzet tertinggi</span>
         </div>
 
         <table>
           <thead>
             <tr>
-              <th>#</th>
+              <th>No</th>
               <th>Wilayah</th>
               <th>Omzet</th>
               <th>Kiriman</th>
               <th>Kategori</th>
             </tr>
           </thead>
+
           <tbody>
-            <tr>
-              <td colspan="5">Menunggu data dari backend</td>
+            <tr *ngFor="let item of dataPeringkat; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ item.nama }}</td>
+              <td>{{ formatRupiah(item.omzet) }}</td>
+              <td>{{ formatAngka(item.kiriman) }}</td>
+              <td>{{ item.kategori }}</td>
+            </tr>
+
+            <tr *ngIf="dataPeringkat.length === 0">
+              <td colspan="5">Tidak ada data wilayah.</td>
             </tr>
           </tbody>
         </table>
+
       </article>
 
+      <!-- RADIUS GUDANG -->
       <article class="panel radius-panel">
+
         <div class="panel-header">
-          <h3>Zona Layanan Gudang</h3>
+          <h3>Radius Layanan Gudang</h3>
+          <span>Pengaturan jangkauan</span>
         </div>
 
         <div class="radius-value">
-          Radius: <strong>{{ radius }} km</strong>
+          Radius saat ini:
+          <strong>{{ radius }} km</strong>
         </div>
 
         <input
@@ -150,8 +285,7 @@
           max="30"
           step="1"
           [value]="radius"
-          (input)="ubahRadius($any($event.target).value)"
-        >
+          (input)="ubahRadius($any($event.target).value)">
 
         <div class="range-label">
           <span>5 km</span>
@@ -163,15 +297,29 @@
             <tr>
               <th>Gudang</th>
               <th>Kiriman</th>
-              <th>Omzet</th>
+              <th>Status</th>
             </tr>
           </thead>
+
           <tbody>
             <tr>
-              <td colspan="3">Menunggu data dari backend</td>
+              <td>Gudang Utara</td>
+              <td>420</td>
+              <td>Aktif</td>
+            </tr>
+            <tr>
+              <td>Gudang Tengah</td>
+              <td>510</td>
+              <td>Aktif</td>
+            </tr>
+            <tr>
+              <td>Gudang Selatan</td>
+              <td>354</td>
+              <td>Aktif</td>
             </tr>
           </tbody>
         </table>
+
       </article>
 
     </div>
@@ -180,39 +328,39 @@
   <!-- AREA BAWAH -->
   <section class="bottom-grid">
 
-    <article class="panel chart-panel">
+    <!-- GRAFIK -->
+    <article class="panel">
+
       <div class="panel-header">
         <h3>Tren Omzet Bulanan</h3>
+        <span>Periode 2022–2025</span>
       </div>
 
       <div class="chart-placeholder">
-        <p>Grafik omzet bulanan akan ditampilkan di sini.</p>
-        <small>Sumber: mv_penjualan_bulanan</small>
+        <p>Grafik omzet bulanan</p>
+        <small>Visualisasi tren bulanan akan ditampilkan pada bagian ini.</small>
       </div>
+
     </article>
 
+    <!-- KIRIMAN TERDEKAT -->
     <article class="panel nearest-panel">
+
       <div class="panel-header">
-        <h3>Pencarian Terdekat (KNN)</h3>
+        <h3>Pencarian 5 Kiriman Terdekat</h3>
+        <span>Analisis lokasi</span>
       </div>
 
-      <p>Klik titik pada peta untuk mencari 5 kiriman terdekat.</p>
+      <p>
+        Pilih titik pada peta untuk melihat informasi lima lokasi
+        kiriman terdekat dari titik yang dipilih.
+      </p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>ID Kiriman</th>
-            <th>Jarak (km)</th>
-            <th>Nilai (Rp)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td colspan="4">Belum ada titik yang dipilih</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="chart-placeholder">
+        <p>Data kiriman terdekat</p>
+        <small>Menunggu integrasi data lokasi dari backend.</small>
+      </div>
+
     </article>
 
   </section>
